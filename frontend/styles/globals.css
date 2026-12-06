@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@source "../node_modules/streamdown/dist/index.js";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --app-top-strip-height: 3.5rem;
+  --app-z-header: 50;
+  --app-z-session: 40;
+  --app-z-content: 10;
+
+  --radius: 0.875rem;
+
+  --background: #faf9fc;
+  --foreground: #211b2e;
+
+  --card: #ffffff;
+  --card-foreground: #211b2e;
+
+  --popover: #ffffff;
+  --popover-foreground: #211b2e;
+
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-foreground: #ffffff;
+
+  --secondary: #eee9f6;
+  --secondary-foreground: #44345c;
+
+  --muted: #f1eef6;
+  --muted-foreground: #6b6179;
+
+  --accent: #ede5fb;
+  --accent-foreground: #5b21b6;
+
+  --destructive: #c53045;
+  --border: #e4deec;
+  --input: #d8d0e3;
+  --ring: #8b5cf6;
+
+  --chart-1: #7c3aed;
+  --chart-2: #0d9488;
+  --chart-3: #2563eb;
+  --chart-4: #c084fc;
+  --chart-5: #d97706;
+
+  --sidebar: #f5f2f9;
+  --sidebar-foreground: #211b2e;
+  --sidebar-primary: #7c3aed;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ede5fb;
+  --sidebar-accent-foreground: #5b21b6;
+  --sidebar-border: #e4deec;
+  --sidebar-ring: #8b5cf6;
+}
+
+.dark {
+  --background: #111018;
+  --foreground: #f3effa;
+
+  --card: #1a1723;
+  --card-foreground: #f3effa;
+
+  --popover: #211c2d;
+  --popover-foreground: #f3effa;
+
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-foreground: #171022;
+
+  --secondary: #292235;
+  --secondary-foreground: #e6dcf7;
+
+  --muted: #221d2d;
+  --muted-foreground: #b0a5c0;
+
+  --accent: #332548;
+  --accent-foreground: #ddd0fc;
+
+  --destructive: #fb7185;
+  --border: #352c43;
+  --input: #443753;
+  --ring: #a78bfa;
+
+  --chart-1: #a78bfa;
+  --chart-2: #2dd4bf;
+  --chart-3: #60a5fa;
+  --chart-4: #e879f9;
+  --chart-5: #fbbf24;
+
+  --sidebar: #17131f;
+  --sidebar-foreground: #f3effa;
+  --sidebar-primary: #a78bfa;
+  --sidebar-primary-foreground: #171022;
+  --sidebar-accent: #332548;
+  --sidebar-accent-foreground: #ddd0fc;
+  --sidebar-border: #352c43;
+  --sidebar-ring: #a78bfa;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-public-sans), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --font-mono:
+    var(--font-commit-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground:
+    var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground:
+    var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-padding-top:
+      calc(var(--app-top-strip-height) + env(safe-area-inset-top) + 1rem);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: #ddd0fc;
+    color: #32145e;
+  }
+
+  .dark ::selection {
+    background-color: #513879;
+    color: #ffffff;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea,
+  select {
+    accent-color: var(--primary);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    transition-property:
+      background-color, border-color, color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input,
+    textarea,
+    select,
+    button {
+      transition-duration: 0ms;
+    }
+  }
+}
